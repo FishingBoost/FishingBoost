@@ -41,28 +41,38 @@
       position: relative;
     }
 
+    /* Contenedor superior: logo + redes */
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 800px;
+      margin-bottom: 20px;
+    }
+
     .logo img {
-      height: 200px;
+      height: 120px;
       width: auto;
       object-fit: contain;
     }
 
-    /* REDES SOCIALES - ARRIBA DERECHA - SOLO TEXTO */
+    /* REDES SOCIALES - AL LADO DEL LOGO */
     .social-header {
-      position: absolute;
-      top: 10px;
-      right: 0;
       display: flex;
-      gap: 18px;
-      font-size: 0.95rem;
+      gap: 16px;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--azul);
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .social-header a {
       color: var(--azul);
       text-decoration: none;
       transition: color 0.3s ease;
+      white-space: nowrap;
     }
 
     .social-header a:hover {
@@ -70,30 +80,19 @@
     }
 
     .social-header .email {
-      color: var(--text);
+      color: #555;
     }
 
     .social-header .email:hover {
       color: var(--verde);
     }
 
-    /* MÓVIL: Redes debajo del logo, centradas */
-    @media (max-width: 800px) {
-      .social-header {
-        position: static;
-        margin: 16px 0;
-        justify-content: center;
-        font-size: 1rem;
-        gap: 20px;
-      }
-    }
-
-    /* Contenedor de botones */
+    /* BOTONES */
     .btn-container {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin: 20px 0;
+      gap: 14px;
+      margin: 24px 0;
       align-items: center;
     }
 
@@ -102,12 +101,12 @@
       color: #fff;
       text-decoration: none;
       font-weight: 600;
-      padding: 14px 28px;
+      padding: 14px 32px;
       border-radius: 30px;
       box-shadow: var(--shadow);
       transition: all 0.3s ease;
       font-size: 1.1rem;
-      min-width: 240px;
+      min-width: 260px;
       text-align: center;
     }
 
@@ -121,12 +120,12 @@
       color: #fff;
       text-decoration: none;
       font-weight: 600;
-      padding: 14px 28px;
+      padding: 14px 32px;
       border-radius: 30px;
       box-shadow: var(--shadow);
       transition: all 0.3s ease;
       font-size: 1.1rem;
-      min-width: 240px;
+      min-width: 260px;
       text-align: center;
     }
 
@@ -136,8 +135,8 @@
     }
 
     h1 {
-      margin-top: 20px;
-      font-size: 2rem;
+      margin-top: 8px;
+      font-size: 2.2rem;
       color: var(--azul);
       text-align: center;
     }
@@ -195,24 +194,28 @@
       flex-direction: row-reverse;
     }
 
+    /* RESPONSIVE */
     @media (max-width: 800px) {
-      .section {
+      .header-top {
         flex-direction: column;
         text-align: center;
-        padding: 20px;
+        gap: 16px;
       }
-      .mobile-img {
-        width: 75%;
-        max-width: 360px;
-        margin-top: 16px;
-        order: 2;
+
+      .logo img {
+        height: 100px;
       }
-      .section .text {
-        order: 1;
+
+      .social-header {
+        justify-content: center;
+        font-size: 0.9rem;
+        gap: 14px;
       }
-      .section.invert {
-        flex-direction: column;
+
+      .btn-container {
+        gap: 16px;
       }
+
       .download-btn,
       .install-btn {
         width: 85%;
@@ -220,8 +223,26 @@
         padding: 16px 20px;
         font-size: 1rem;
       }
-      .btn-container {
-        gap: 14px;
+
+      .section {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .mobile-img {
+        width: 75%;
+        max-width: 360px;
+        margin-top: 16px;
+        order: 2;
+      }
+
+      .section .text {
+        order: 1;
+      }
+
+      .section.invert {
+        flex-direction: column;
       }
     }
 
@@ -236,15 +257,18 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="logo">
-        <img src="logo.jpg" alt="Logo FishingBoost">
-      </div>
 
-      <!-- REDES SOCIALES - SOLO TEXTO -->
-      <div class="social-header">
-        <a href="https://instagram.com/fishingboost" target="_blank">fishingboost instagram</a>
-        <a href="https://tiktok.com/@fishingboost" target="_blank">fishingboost tik tok</a>
-        <a href="mailto:contacto@fishingboost.com" class="email">contacto@fishingboost.com</a>
+      <!-- LOGO + REDES EN LA MISMA LÍNEA -->
+      <div class="header-top">
+        <div class="logo">
+          <img src="logo.jpg" alt="Logo FishingBoost">
+        </div>
+
+        <div class="social-header">
+          <a href="https://instagram.com/fishingboost" target="_blank">fishingboost instagram</a>
+          <a href="https://tiktok.com/@fishingboost" target="_blank">fishingboost tik tok</a>
+          <a href="mailto:contacto@fishingboost.com" class="email">contacto@fishingboost.com</a>
+        </div>
       </div>
 
       <!-- BOTONES -->
