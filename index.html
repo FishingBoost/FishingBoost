@@ -38,12 +38,54 @@
       flex-direction: column;
       align-items: center;
       margin-bottom: 40px;
+      position: relative;
     }
 
     .logo img {
       height: 200px;
       width: auto;
       object-fit: contain;
+    }
+
+    /* REDES SOCIALES - ARRIBA DERECHA - SOLO TEXTO */
+    .social-header {
+      position: absolute;
+      top: 10px;
+      right: 0;
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--azul);
+    }
+
+    .social-header a {
+      color: var(--azul);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-header a:hover {
+      color: var(--verde-claro);
+    }
+
+    .social-header .email {
+      color: var(--text);
+    }
+
+    .social-header .email:hover {
+      color: var(--verde);
+    }
+
+    /* MÓVIL: Redes debajo del logo, centradas */
+    @media (max-width: 800px) {
+      .social-header {
+        position: static;
+        margin: 16px 0;
+        justify-content: center;
+        font-size: 1rem;
+        gap: 20px;
+      }
     }
 
     /* Contenedor de botones */
@@ -107,7 +149,7 @@
       text-align: center;
     }
 
-    /* SECCIONES: ESCRITORIO → LADO A LADO | MÓVIL → TEXTO ARRIBA + IMAGEN DEBAJO */
+    /* SECCIONES */
     .section {
       display: flex;
       align-items: center;
@@ -153,7 +195,6 @@
       flex-direction: row-reverse;
     }
 
-    /* MÓVIL: TEXTO CENTRADO + IMAGEN DEBAJO */
     @media (max-width: 800px) {
       .section {
         flex-direction: column;
@@ -199,7 +240,14 @@
         <img src="logo.jpg" alt="Logo FishingBoost">
       </div>
 
-      <!-- DOS BOTONES -->
+      <!-- REDES SOCIALES - SOLO TEXTO -->
+      <div class="social-header">
+        <a href="https://instagram.com/fishingboost" target="_blank">fishingboost instagram</a>
+        <a href="https://tiktok.com/@fishingboost" target="_blank">fishingboost tik tok</a>
+        <a href="mailto:contacto@fishingboost.com" class="email">contacto@fishingboost.com</a>
+      </div>
+
+      <!-- BOTONES -->
       <div class="btn-container">
         <a href="app-debug.apk" class="download-btn">Descargar APK</a>
         <a href="install_app.html" class="install-btn">Cómo instalar</a>
@@ -278,11 +326,10 @@
       <div class="text">
         <h2>Sugerencias</h2>
         <p>
-            En el apartado de Configuración podrás personalizar FishingBoost para adaptarla completamente a ti.
-            Selecciona tu ubicación actual o zona de pesca habitual para recibir datos más precisos sobre el clima, los embalses y las condiciones locales.
-            También podrás cambiar el idioma de la aplicación entre español e inglés, facilitando su uso a todos los pescadores sin importar su idioma.
-            Además, tendrás acceso a opciones adicionales como ajustar las unidades de medida, administrar tus embalses favoritos o restablecer tus preferencias.
-            Todo está pensado para que la aplicación funcione exactamente como tú la necesitas: intuitiva, flexible y a tu medida.
+           Tu opinión es muy importante para nosotros. En este apartado podrás enviar tus ideas, comentarios o propuestas para ayudarnos a mejorar FishingBoost y hacerla aún más útil para todos los pescadores.
+            Queremos que esta aplicación crezca contigo, por eso valoramos cada sugerencia: desde nuevas funciones que te gustaría ver, hasta mejoras en el diseño o el funcionamiento general.
+            Nuestro objetivo es construir una herramienta completa y práctica, basada en las necesidades reales de la comunidad de pesca.
+            ¡Cuéntanos qué te gustaría añadir, cambiar o mejorar y forma parte del desarrollo de FishingBoost!
         </p>
       </div>
       <div class="mobile-img">
@@ -295,10 +342,11 @@
       <div class="text">
         <h2>Configuración</h2>
         <p>
-            Tu opinión es muy importante para nosotros. En este apartado podrás enviar tus ideas, comentarios o propuestas para ayudarnos a mejorar FishingBoost y hacerla aún más útil para todos los pescadores.
-            Queremos que esta aplicación crezca contigo, por eso valoramos cada sugerencia: desde nuevas funciones que te gustaría ver, hasta mejoras en el diseño o el funcionamiento general.
-            Nuestro objetivo es construir una herramienta completa y práctica, basada en las necesidades reales de la comunidad de pesca.
-            ¡Cuéntanos qué te gustaría añadir, cambiar o mejorar y forma parte del desarrollo de FishingBoost!
+            En el apartado de Configuración podrás personalizar FishingBoost para adaptarla completamente a ti.
+            Selecciona tu ubicación actual o zona de pesca habitual para recibir datos más precisos sobre el clima, los embalses y las condiciones locales.
+            También podrás cambiar el idioma de la aplicación entre español e inglés, facilitando su uso a todos los pescadores sin importar su idioma.
+            Además, tendrás acceso a opciones adicionales como ajustar las unidades de medida, administrar tus embalses favoritos o restablecer tus preferencias.
+            Todo está pensado para que la aplicación funcione exactamente como tú la necesitas: intuitiva, flexible y a tu medida.
         </p>
       </div>
       <div class="mobile-img">
